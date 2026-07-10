@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colágeno na saúde — Um caderno sobre colágeno e bem-estar</title>
+<meta name="description" content="Colágeno na saúde: notas, receitas e rotinas sobre colágeno, pele, cabelo e articulações, escritas como um caderno de farmácia de manipulação.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+  :root{
+    --paper:      #F7F3E9;
+    --paper-dim:  #EFE9D8;
+    --ink:        #201217;
+    --ink-soft:   #5A4A50;
+    --leaf:       #C1275C;
+    --sage:       #E28AA5;
+    --terracotta: #FF2D78;
+    --rule:       rgba(32,18,23,0.16);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* leve textura de papel */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:0.5;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(32,18,23,0.02) 0, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(32,18,23,0.025) 0, transparent 45%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  :focus-visible{ outline:2px solid var(--terracotta); outline-offset:3px; }
+
+  ::selection{ background:var(--sage); color:var(--paper); }
+
+  /* ---------- Etiqueta / tag — inspirada em rótulo de pote ---------- */
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:2px;
+  }
+  .tag--leaf{ background:var(--leaf); color:var(--paper); }
+  .tag--terracotta{ background:var(--terracotta); color:var(--paper); }
+  .tag--outline{ background:transparent; border:1px solid var(--rule); color:var(--ink-soft); }
+
+  /* ---------- Header ---------- */
+  header{
+    position:relative; z-index:2;
+    border-bottom:1px solid var(--rule);
+    background:var(--paper);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0;
+  }
+  .logo{
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .logo em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--terracotta);
+  }
+  .nav-links{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    font-weight:500;
+  }
+  .nav-links a{
+    position:relative;
+    padding-bottom:2px;
+    color:var(--ink-soft);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-4px;
+    height:1px;
+    background:var(--terracotta);
+    transform:scaleX(0);
+    transform-origin:right;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{ transform:scaleX(1); transform-origin:left; }
+
+  .nav-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:9px 18px;
+    border:1px solid var(--ink);
+    border-radius:2px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{ background:var(--ink); color:var(--paper); }
+
+  .nav-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; z-index:2;
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:end;
+  }
+  .hero-eyebrow{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:22px;
+  }
+  .hero-eyebrow .rule{
+    width:36px; height:1px; background:var(--terracotta);
+  }
+  .hero-eyebrow span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 5.4vw, 72px);
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--leaf);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:46ch;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:14px;
+    font-weight:600;
+    padding:13px 24px;
+    border-radius:2px;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+  }
+  .btn--primary{ background:var(--ink); color:var(--paper); }
+  .btn--primary:hover{ background:var(--leaf); transform:translateY(-1px); }
+  .btn--ghost{ border:1px solid var(--rule); color:var(--ink); }
+  .btn--ghost:hover{ border-color:var(--ink); }
+
+  /* card hero: nota do dia */
+  .hero-note{
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:4px;
+    padding:30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-note::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background:linear-gradient(90deg, var(--leaf), var(--sage), var(--terracotta));
+  }
+  .hero-note .tag{ margin-bottom:18px; }
+  .hero-note h3{
+    font-family:'Fraunces', serif;
+    font-size:22px;
+    font-weight:600;
+    line-height:1.25;
+    margin-bottom:14px;
+  }
+  .hero-note p{
+    font-size:14px;
+    color:rgba(247,243,233,0.72);
+    margin-bottom:20px;
+  }
+  .hero-note .note-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:18px;
+    border-top:1px solid rgba(247,243,233,0.15);
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.04em;
+    color:rgba(247,243,233,0.55);
+  }
+
+  /* ---------- Faixa de estatísticas ---------- */
+  .stats{
+    position:relative; z-index:2;
+    border-bottom:1px solid var(--rule);
+  }
+  .stats .wrap{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+  }
+  .stat{
+    padding:26px 0;
+    border-left:1px solid var(--rule);
+    padding-left:28px;
+  }
+  .stat:first-child{ border-left:none; padding-left:0; }
+  .stat b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    font-weight:600;
+    color:var(--leaf);
+  }
+  .stat span{
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Título de seção ---------- */
+  .section{
+    position:relative; z-index:2;
+    padding:80px 0;
+  }
+  .section + .section{ border-top:1px solid var(--rule); }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:48px;
+    gap:24px;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(28px, 3.2vw, 38px);
+    letter-spacing:-0.01em;
+  }
+  .section-head p{
+    max-width:38ch;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    text-align:right;
+  }
+
+  /* ---------- Índice em destaque (lista de artigos, estilo livro-razão) ---------- */
+  .ledger{ border-top:1px solid var(--rule); }
+  .ledger-row{
+    display:grid;
+    grid-template-columns:64px 1fr 200px 120px 28px;
+    gap:24px;
+    align-items:center;
+    padding:26px 0;
+    border-bottom:1px solid var(--rule);
+    transition:background .2s ease;
+  }
+  .ledger-row:hover{ background:rgba(193,39,92,0.05); }
+  .ledger-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--sage);
+  }
+  .ledger-title{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .ledger-title a{ display:block; }
+  .ledger-excerpt{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:4px;
+    max-width:52ch;
+  }
+  .ledger-cat{ font-size:13px; color:var(--ink-soft); }
+  .ledger-time{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  .ledger-arrow{
+    font-size:18px;
+    color:var(--terracotta);
+    text-align:right;
+    transition:transform .2s ease;
+  }
+  .ledger-row:hover .ledger-arrow{ transform:translateX(4px); }
+
+  /* ---------- Grade de categorias ---------- */
+  .cats{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .cat{
+    background:var(--paper);
+    padding:34px 26px;
+    transition:background .2s ease;
+  }
+  .cat:hover{ background:var(--paper-dim); }
+  .cat-icon{
+    width:38px; height:38px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .cat h3{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .cat p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .cat .count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sage);
+  }
+
+  /* ---------- Faixa de newsletter ---------- */
+  .band{
+    background:var(--ink);
+    color:var(--paper);
+    position:relative; z-index:2;
+    padding:72px 0;
+  }
+  .band-grid{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:48px;
+    align-items:center;
+  }
+  .band h2{
+    font-family:'Fraunces', serif;
+    font-size:clamp(28px, 3.4vw, 40px);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .band h2 em{ font-style:italic; font-weight:400; color:var(--sage); }
+  .band p{
+    margin-top:16px;
+    color:rgba(247,243,233,0.65);
+    max-width:42ch;
+    font-size:15px;
+  }
+  .band-form{
+    display:flex;
+    border-bottom:1px solid rgba(247,243,233,0.3);
+    padding-bottom:14px;
+  }
+  .band-form input{
+    flex:1;
+    background:transparent;
+    border:none;
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+  }
+  .band-form input::placeholder{ color:rgba(247,243,233,0.4); }
+  .band-form input:focus{ outline:none; }
+  .band-form button{
+    background:none;
+    border:none;
+    color:var(--terracotta);
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    font-weight:500;
+    cursor:pointer;
+    padding:0 4px;
+  }
+  .band-note{
+    margin-top:12px;
+    font-size:12px;
+    color:rgba(247,243,233,0.4);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    position:relative; z-index:2;
+    padding:56px 0 32px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr repeat(3, 1fr);
+    gap:32px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--rule);
+  }
+  .footer-brand .logo{ margin-bottom:14px; }
+  .footer-brand p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:32ch;
+  }
+  .footer-col h4{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:14px;
+    padding:6px 0;
+    color:var(--ink);
+    transition:color .2s ease;
+  }
+  .footer-col a:hover{ color:var(--terracotta); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 860px){
+    .nav-links, .nav-cta{ display:none; }
+    .nav-toggle{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      background:none; border:none; cursor:pointer;
+    }
+    .nav-toggle span{ width:22px; height:2px; background:var(--ink); }
+
+    .hero-grid{ grid-template-columns:1fr; gap:40px; }
+    .stats .wrap{ grid-template-columns:repeat(2, 1fr); row-gap:20px; }
+    .stat:nth-child(3){ border-left:none; padding-left:0; }
+
+    .section-head{ flex-direction:column; align-items:flex-start; }
+    .section-head p{ text-align:left; }
+
+    .ledger-row{
+      grid-template-columns:1fr auto;
+      grid-template-areas:
+        "title arrow"
+        "meta meta";
+    }
+    .ledger-num{ display:none; }
+    .ledger-title{ grid-area:title; }
+    .ledger-cat{ display:none; }
+    .ledger-time{ grid-area:meta; text-align:left; }
+    .ledger-arrow{ grid-area:arrow; }
+
+    .cats{ grid-template-columns:1fr 1fr; }
+
+    .band-grid{ grid-template-columns:1fr; }
+
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+  }
+
+  @media (max-width: 520px){
+    .wrap{ padding:0 20px; }
+    .cats{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .footer-bottom{ flex-direction:column; gap:8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">Colágeno<em>na saúde</em></a>
+    <nav class="nav-links">
+      <a href="#index">Índice</a>
+      <a href="#sections">Seções</a>
+      <a href="#recipes">Receitas</a>
+      <a href="#about">Sobre</a>
+    </nav>
+    <a href="#subscribe" class="nav-cta">Inscrever-se</a>
+    <button class="nav-toggle" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="rule"></span>
+          <span>Caderno Nº 47 — Colágeno & Beleza</span>
+        </div>
+        <h1>Pele firme, cabelo forte, <em>sem milagre.</em></h1>
+        <p class="hero-sub">
+          Um caderno de notas sobre colágeno, pele, cabelo e articulações —
+          sem fórmula mágica, sem clickbait. Só o que funciona, testado e
+          escrito com carinho.
+        </p>
+        <div class="hero-actions">
+          <a href="#index" class="btn btn--primary">Ler o índice completo</a>
+          <a href="#about" class="btn btn--ghost">Como escrevemos aqui</a>
+        </div>
+      </div>
+
+      <div class="hero-note">
+        <span class="tag tag--leaf">Nota de hoje</span>
+        <h3>Por que sua pele perde firmeza depois dos 30 — e não é só genética</h3>
+        <p>
+          A queda na produção natural de colágeno começa cedo e se acelera
+          com o tempo. Vemos o papel da vitamina C, do ácido hialurônico e
+          da reposição de peptídeos na firmeza da pele.
+        </p>
+        <div class="note-meta">
+          <span>7 min de leitura</span>
+          <span>Colágeno</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESTATÍSTICAS ================= -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stat"><b>212</b><span>Artigos publicados</span></div>
+      <div class="stat"><b>38</b><span>Receitas testadas</span></div>
+      <div class="stat"><b>9</b><span>Anos de notas</span></div>
+      <div class="stat"><b>4</b><span>Dermatologistas convidadas</span></div>
+    </div>
+  </section>
+
+  <!-- ================= ÍNDICE (lista em destaque) ================= -->
+  <section class="section" id="index">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Do índice desta semana</h2>
+        <p>Os artigos mais lidos pelas nossas leitoras nos últimos sete dias.</p>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <span class="ledger-num">01</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Colágeno Verisol®: o que a ciência realmente mostra sobre a pele</a></h3>
+            <p class="ledger-excerpt">Como os peptídeos bioativos de colágeno agem na derme e o que os estudos clínicos apontam sobre firmeza e elasticidade.</p>
+          </div>
+          <span class="ledger-cat">Pele</span>
+          <span class="ledger-time">9 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="ledger-num">02</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Ácido hialurônico + colágeno: por que essa dupla funciona melhor junta</a></h3>
+            <p class="ledger-excerpt">Um hidrata, o outro sustenta a estrutura. Entenda como os dois ingredientes se complementam na rotina de cuidados com a pele.</p>
+          </div>
+          <span class="ledger-cat">Skincare</span>
+          <span class="ledger-time">6 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="ledger-num">03</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Colágeno ajuda nas articulações? O que dizem os estudos</a></h3>
+            <p class="ledger-excerpt">Dores leves ao subir escadas ou depois do treino podem ter relação com a perda natural de colágeno. Veja os números por trás dessa relação.</p>
+          </div>
+          <span class="ledger-cat">Articulações</span>
+          <span class="ledger-time">5 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="ledger-num">04</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Cabelo e unhas fracos: quando o colágeno pode ajudar de verdade</a></h3>
+            <p class="ledger-excerpt">Nem toda queda de cabelo tem a mesma causa. Veja em quais casos a suplementação de colágeno faz diferença — e quando não faz.</p>
+          </div>
+          <span class="ledger-cat">Cabelo & Unhas</span>
+          <span class="ledger-time">4 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+
+        <div class="ledger-row">
+          <span class="ledger-num">05</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Sabores que funcionam (e os que atrapalham a absorção)</a></h3>
+            <p class="ledger-excerpt">Cranberry, limão, frutas vermelhas: separamos o que é só sabor do que realmente influencia a rotina de consumo diário.</p>
+          </div>
+          <span class="ledger-cat">Nutrição</span>
+          <span class="ledger-time">8 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEÇÕES / CATEGORIAS ================= -->
+  <section class="section" id="sections" style="padding-top:0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Explore por seção</h2>
+        <p>Cada seção do caderno cobre uma parte diferente do bem-estar do dia a dia.</p>
+      </div>
+
+      <div class="cats">
+        <div class="cat">
+          <div class="cat-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 0 1-12 0c0-3.8 3-7.5 6-12z" stroke="#C1275C" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Pele</h3>
+          <p>Firmeza, elasticidade e hidratação — como o colágeno sustenta a estrutura da pele.</p>
+          <span class="count">54 artigos</span>
+        </div>
+        <div class="cat">
+          <div class="cat-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" stroke="#FF2D78" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Cabelo & Unhas</h3>
+          <p>Força, brilho e crescimento saudável, sem depender só de cosméticos externos.</p>
+          <span class="count">41 artigos</span>
+        </div>
+        <div class="cat">
+          <div class="cat-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#E28AA5" stroke-width="1.4"/><path d="M12 8v4l3 2" stroke="#E28AA5" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Articulações</h3>
+          <p>Mobilidade e conforto para se manter ativa, dentro e fora da academia.</p>
+          <span class="count">37 artigos</span>
+        </div>
+        <div class="cat">
+          <div class="cat-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8c0 4 3 6 7 6s7-2 7-6" stroke="#C1275C" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Nutrição & Rotina</h3>
+          <p>Como incluir o colágeno na alimentação e na rotina sem complicar o dia a dia.</p>
+          <span class="count">29 artigos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RECEITAS ================= -->
+  <section class="section" id="recipes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Receitas da semana</h2>
+        <p>Preparos simples, testados na nossa própria cozinha antes de entrar no caderno.</p>
+      </div>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <span class="ledger-num">→</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Suco de frutas vermelhas com colágeno e limão</a></h3>
+            <p class="ledger-excerpt">5 minutos de preparo, rico em vitamina C para potencializar a absorção do colágeno.</p>
+          </div>
+          <span class="ledger-cat">Bebida</span>
+          <span class="ledger-time">5 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-num">→</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Iogurte gelado com cranberry e colágeno para o café da manhã</a></h3>
+            <p class="ledger-excerpt">Prepare na noite anterior, acorde com um café da manhã pronto, cremoso e rico em proteína.</p>
+          </div>
+          <span class="ledger-cat">Café da manhã</span>
+          <span class="ledger-time">8 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-num">→</span>
+          <div>
+            <h3 class="ledger-title"><a href="#">Água saborizada de pink limonade com colágeno para o dia a dia</a></h3>
+            <p class="ledger-excerpt">A combinação clássica do caderno, com a proporção certa para não perder o sabor nem o efeito.</p>
+          </div>
+          <span class="ledger-cat">Bebida</span>
+          <span class="ledger-time">5 min</span>
+          <span class="ledger-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWSLETTER ================= -->
+  <section class="band" id="subscribe">
+    <div class="wrap band-grid">
+      <div>
+        <h2>Uma nova nota <em>toda semana,</em> direto na sua caixa de entrada.</h2>
+        <p>Sem spam, sem vender seus dados. Só o que escrevemos no caderno, resumido em uma leitura de cinco minutos.</p>
+      </div>
+      <div>
+        <form class="band-form" onsubmit="return false;">
+          <input type="email" placeholder="seu@email.com" required>
+          <button type="submit">Inscrever-se →</button>
+        </form>
+        <p class="band-note">Já somos 14.200 leitoras. Cancele quando quiser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SOBRE (curto, âncora do menu) ================= -->
+  <section class="section" id="about">
+    <div class="wrap" style="max-width:720px;">
+      <span class="tag tag--outline">Sobre o caderno</span>
+      <h2 style="font-family:'Fraunces',serif; font-size:clamp(26px,3vw,34px); font-weight:600; margin-top:20px; letter-spacing:-0.01em;">
+        Escrevemos como quem anota uma receita de família — com cuidado, sem pressa.
+      </h2>
+      <p style="margin-top:18px; color:var(--ink-soft); font-size:15.5px; max-width:60ch;">
+        Colágeno na saúde nasceu de um caderno físico de anotações sobre
+        pele, beleza e rotina que uma esteticista mantinha no consultório,
+        com foco em manter a firmeza da pele e a saúde das articulações de
+        forma natural. Hoje é um espaço aberto, revisado por profissionais
+        da saúde, para quem quer entender o "porquê" por trás de cada
+        hábito — não só seguir uma lista.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Colágeno<em>na saúde</em></a>
+        <p>Um caderno sobre colágeno e bem-estar, escrito com carinho e revisado com cuidado.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Seções</h4>
+        <a href="#">Pele</a>
+        <a href="#">Cabelo & Unhas</a>
+        <a href="#">Articulações</a>
+        <a href="#">Nutrição & Rotina</a>
+      </div>
+      <div class="footer-col">
+        <h4>Caderno</h4>
+        <a href="#index">Índice da semana</a>
+        <a href="#recipes">Receitas</a>
+        <a href="#about">Sobre nós</a>
+      </div>
+      <div class="footer-col">
+        <h4>Siga</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#subscribe">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Colágeno na saúde. Cada nota escrita com carinho.</span>
+      <span>Conteúdo editorial — não substitui orientação médica.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

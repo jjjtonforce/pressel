@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- ESSENCIAL: sem esta meta, o mobile renderiza como desktop e o media
+     query nunca ativa (era esse o bug do background/layout de PC no celular). -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Política de Cookies — Renova Be</title>
+<!--
+  Renova Be — Popup de Política de Cookies
+  --------------------------------------------------------------------------
+  • Fundo: screenshots do site desfocadas + escurecidas (troca desktop / mobile)
+  • Qualquer interação (Aceitar, Fechar, ou clique fora) redireciona o lead para:
+    https://arenovabe.com/products/colageno-verisol-com-acido-hialuronico-frutado-pink-limonade53cc.html?variant=42319105425479&utm_campaign=&utm_medium=&utm_content=&utm_term=
+  --------------------------------------------------------------------------
+-->
+<style>
+  /* ---------- Overlay + fundo desfocado/escurecido ---------- */
+  #vg-cookie-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+    opacity: 0;
+    animation: vg-fade-in 0.4s ease forwards;
+  }
+
+  /* A camada de fundo é um elemento separado para desfocar SOMENTE a imagem,
+     nunca o card do popup que fica por cima. */
+  #vg-cookie-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("glucotonic-site-desktop.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: blur(3px) brightness(0.75);
+    transform: scale(1.03); /* esconde as bordas desfocadas */
+  }
+
+  /* Camada escura extra para contraste consistente em qualquer imagem */
+  #vg-cookie-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 10, 16, 0.35);
+  }
+
+  /* ---------- Card do popup ---------- */
+  #vg-cookie-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 38px 34px 30px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    transform: translateY(14px) scale(0.97);
+    animation: vg-pop-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+    overflow: hidden;
+  }
+
+  /* Barra de destaque no topo do card (identidade da marca Renova Be) */
+  #vg-cookie-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #1a1a1a 0%, #ff2d78 100%);
+  }
+
+  .vg-cookie-logo {
+    display: block;
+    height: 34px;
+    width: auto;
+    margin: 4px auto 20px;
+  }
+
+  .vg-cookie-icon {
+    width: 62px;
+    height: 62px;
+    margin: 6px auto 16px;
+    border-radius: 50%;
+    background: #fde6ef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vg-cookie-icon svg { width: 34px; height: 34px; }
+
+  #vg-cookie-card h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -0.01em;
+  }
+
+  #vg-cookie-card p {
+    margin: 0 0 26px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #5a5a5a;
+  }
+  #vg-cookie-card p a {
+    color: #ff2d78;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* ---------- Botões ---------- */
+  .vg-cookie-btn {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+    font-family: inherit;
+  }
+  .vg-cookie-btn + .vg-cookie-btn { margin-top: 12px; }
+
+  /* Primário — pink/preto (Aceitar) */
+  .vg-cookie-btn--allow {
+    color: #ffffff;
+    background: linear-gradient(180deg, #ff4d94 0%, #ff2d78 100%);
+    box-shadow: 0 8px 20px rgba(255, 45, 120, 0.4);
+  }
+  .vg-cookie-btn--allow:hover { transform: translateY(-2px); }
+  .vg-cookie-btn--allow:active { transform: translateY(0); }
+
+  /* Secundário — outline (Fechar) */
+  .vg-cookie-btn--close {
+    color: #6a6a6a;
+    background: #f6f6f6;
+    border: 1.5px solid #e6e6e6;
+  }
+  .vg-cookie-btn--close:hover { background: #ececec; }
+
+  .vg-cookie-footnote {
+    margin: 22px 0 0;
+    font-size: 12px;
+    color: #a0a0a0;
+    font-weight: 500;
+  }
+
+  /* ---------- Mobile: troca screenshot + card vira "bottom sheet" ---------- */
+  @media (max-width: 768px) {
+    #vg-cookie-overlay::before {
+      background-image: url("glucotonic-site-mobile.png");
+      filter: blur(3px) brightness(0.75);
+    }
+
+    /* Ancora o overlay embaixo para o card virar uma folha inferior */
+    #vg-cookie-overlay {
+      align-items: flex-end;
+      padding: 0;
+    }
+
+    #vg-cookie-card {
+      max-width: 100%;
+      width: 100%;
+      /* respeita a barra de gestos do iPhone (safe-area) */
+      padding: 30px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+      border-radius: 26px 26px 0 0;
+      transform: translateY(100%);
+      animation: vg-slide-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+    }
+    #vg-cookie-card::before { border-radius: 0; }
+
+    .vg-cookie-icon { width: 56px; height: 56px; margin-top: 2px; }
+
+    #vg-cookie-card h2 { font-size: 22px; }
+    #vg-cookie-card p  { font-size: 15px; margin-bottom: 24px; }
+
+    .vg-cookie-btn { padding: 17px 20px; font-size: 16.5px; }
+    .vg-cookie-footnote { margin-top: 18px; }
+  }
+
+  /* Telas bem estreitas (< 360px): reduz um pouco os respiros */
+  @media (max-width: 360px) {
+    #vg-cookie-card { padding-left: 18px; padding-right: 18px; }
+    #vg-cookie-card h2 { font-size: 20px; }
+  }
+
+  /* ---------- Animações ---------- */
+  @keyframes vg-fade-in { to { opacity: 1; } }
+  @keyframes vg-pop-in {
+    to { transform: translateY(0) scale(1); }
+  }
+  @keyframes vg-slide-up {
+    to { transform: translateY(0); }
+  }
+</style>
+
+<div id="vg-cookie-overlay" role="dialog" aria-modal="true" aria-labelledby="vg-cookie-title">
+  <div id="vg-cookie-card">
+    <img class="vg-cookie-logo" src="logo-renova-be.png" alt="Renova Be" />
+
+    <div class="vg-cookie-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4-4 4 4 0 0 1-4-4 6 6 0 0 0-2-2z"
+              fill="#ff2d78"/>
+        <circle cx="9" cy="12" r="1.3" fill="#fde6ef"/>
+        <circle cx="13.5" cy="15.5" r="1.3" fill="#fde6ef"/>
+        <circle cx="14.5" cy="10" r="1" fill="#fde6ef"/>
+      </svg>
+    </div>
+
+    <h2 id="vg-cookie-title">Política de Cookies</h2>
+    <p>
+      Este site utiliza cookies para personalizar conteúdo e anúncios,
+      oferecer recursos de redes sociais e analisar nosso tráfego. Ao clicar
+      em &ldquo;Aceitar&rdquo;, você concorda com o uso de cookies. Para mais
+      informações, acesse nossa
+      <a href="#" onclick="return false;">Política de Cookies</a>.
+    </p>
+
+    <button type="button" class="vg-cookie-btn vg-cookie-btn--allow" data-vg-action>Aceitar</button>
+    <button type="button" class="vg-cookie-btn vg-cookie-btn--close" data-vg-action>Fechar</button>
+
+    <p class="vg-cookie-footnote">Sua privacidade é importante para nós</p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var REDIRECT_URL = "https://arenovabe.com/products/colageno-verisol-com-acido-hialuronico-frutado-pink-limonade53cc.html?variant=42319105425479&utm_campaign=&utm_medium=&utm_content=&utm_term=";
+    var overlay = document.getElementById("vg-cookie-overlay");
+    var card = document.getElementById("vg-cookie-card");
+    var fired = false;
+
+    function go() {
+      if (fired) return;      // guarda contra disparo duplo
+      fired = true;
+      window.location.href = REDIRECT_URL;
+    }
+
+    // Qualquer botão (Aceitar / Fechar) dispara o redirecionamento.
+    overlay.querySelectorAll("[data-vg-action]").forEach(function (btn) {
+      btn.addEventListener("click", go);
+    });
+
+    // Clicar fora do card (no fundo do overlay) também dispara.
+    overlay.addEventListener("click", function (e) {
+      if (!card.contains(e.target)) go();
+    });
+
+    // Pressionar Escape também conta como ação.
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") go();
+    });
+  })();
+</script>
+</html>
